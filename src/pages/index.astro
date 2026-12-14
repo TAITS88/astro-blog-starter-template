@@ -223,13 +223,10 @@ const finishes = [
     @media (max-width: 480px) { .reel { flex-basis: 78%; } .fp-photos img { height: 160px; } .fp-foot .btn { width: 100%; } }
 
     /* Featured project: Xcalibur (dark) */
-    .fpx .fp-facts { border-top-color: #fff; }
-    .fpx .fp-facts div { border-bottom-color: #333; }
     .fpx-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
-    .fpx .reel-media { box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px #262626; }
-    .fpx .reel figcaption span:not(.reel-no) { color: #b9b9b9; }
+    .fpx .reel figcaption span:not(.reel-no) { color: var(--muted); }
     .fpx-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .fpx-photos a { position: relative; display: block; border-radius: 8px; overflow: hidden; background: #1c1c1c; cursor: zoom-in; text-decoration: none; }
+    .fpx-photos a { position: relative; display: block; border-radius: 8px; overflow: hidden; background: #ddd; cursor: zoom-in; text-decoration: none; }
     .fpx-photos a:hover { outline: 3px solid var(--red); outline-offset: -3px; }
     .fpx-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
     .fpx-photos span { position: absolute; left: 10px; bottom: 10px; background: rgba(17,17,17,.82); color: #fff; font: 600 .78rem var(--sans); padding: 5px 9px; border-radius: 4px; }
@@ -427,7 +424,7 @@ const finishes = [
   </section>
 
   <!-- FEATURED PROJECT: XCALIBUR -->
-  <section class="section section-dark fpx" id="project">
+  <section class="section fpx" id="project">
     <div class="wrap">
       <div class="fp-head">
         <div>
