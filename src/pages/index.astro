@@ -54,14 +54,6 @@ const commercial = [
 
 const X = "/images/projects/xcalibur-office/";
 const xcFilm = { src: X + "xcalibur-film.mp4", poster: X + "xcalibur-film-poster.jpg", title: "The Xcalibur film", note: "Kitchen, coffee stations and the finished office", length: "0:58" };
-const xcPhotos = [
-  { file: "01-kitchen-island.jpg", alt: "Kitchen with island, Kirkwall cabinetry and red bar stools", caption: "Kitchen & island" },
-  { file: "02-kitchen-backsplash.jpg", alt: "Kirkwall kitchen run with drawers and LED-lit backsplash", caption: "Kitchen run" },
-  { file: "03-kitchen-run.jpg", alt: "Kitchen with tall unit, fridge housing and quartz island top", caption: "Tall unit & island" },
-  { file: "04-coffee-station.jpg", alt: "Kirkwall coffee station with sink and Eazi Quartz top", caption: "Coffee station 1" },
-  { file: "05-coffee-station-window.jpg", alt: "Second coffee station with wine fridge and quartz top", caption: "Coffee station 2" },
-  { file: "06-reception-feature-wall.jpg", alt: "Backlit mountain feature wall in the reception", caption: "Reception" }
-];
 
 const P = "/images/projects/sun-city-pharmacy/";
 const sunCityVideos = [
@@ -222,22 +214,16 @@ const finishes = [
     }
     @media (max-width: 480px) { .reel { flex-basis: 78%; } .fp-photos img { height: 160px; } .fp-foot .btn { width: 100%; } }
 
-    /* Featured project: Xcalibur (dark) */
-    .fpx-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    /* Featured project: Xcalibur (film only) */
+    .fpx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(32px, 5vw, 80px); align-items: center; }
+    .fpx-text p { margin: 16px 0 28px; font-size: 1.06rem; max-width: 36em; }
+    .fpx-cta { margin-top: 28px; }
     .fpx .reel figcaption span:not(.reel-no) { color: var(--muted); }
-    .fpx-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .fpx-photos a { position: relative; display: block; border-radius: 8px; overflow: hidden; background: #ddd; cursor: zoom-in; text-decoration: none; }
-    .fpx-photos a:hover { outline: 3px solid var(--red); outline-offset: -3px; }
-    .fpx-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-    .fpx-photos span { position: absolute; left: 10px; bottom: 10px; background: rgba(17,17,17,.82); color: #fff; font: 600 .78rem var(--sans); padding: 5px 9px; border-radius: 4px; }
-    .fpx .fp-foot { background: var(--red); }
-    .fpx .fp-foot .btn { background: #fff; color: var(--ink); border-color: #fff; }
     @media (max-width: 900px) {
       .fpx-grid { grid-template-columns: 1fr; }
       .fpx .reel { max-width: 420px; margin: 0 auto; width: 100%; }
-      .fpx-photos { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     }
-    @media (max-width: 480px) { .fpx-photos { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .fpx-cta { width: 100%; } }
 
     /* Standards */
     .std { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); }
@@ -426,21 +412,20 @@ const finishes = [
   <!-- FEATURED PROJECT: XCALIBUR -->
   <section class="section fpx" id="project">
     <div class="wrap">
-      <div class="fp-head">
-        <div>
+      <div class="fpx-grid">
+        <div class="fpx-text">
           <span class="eyebrow">Featured project</span>
           <h2>Xcalibur Office Fitout</h2>
           <p class="muted">A new head office kitted out with custom joinery from drawing to handover: a full kitchen with a central island, two coffee stations, three printing stations and a server unit. Every unit was measured, built in our workshop and installed by our own team.</p>
+          <dl class="fp-facts">
+            <div><dt>Type</dt><dd>Corporate office</dd></div>
+            <div><dt>Completed</dt><dd>December 2026</dd></div>
+            <div class="wide"><dt>Scope</dt><dd>Kitchen &amp; island, coffee stations ×2, printing stations ×3, server unit</dd></div>
+            <div class="wide"><dt>Finishes</dt><dd>Kirkwall carcasses &amp; doors · Eazi Quartz Wrought Iron tops</dd></div>
+          </dl>
+          <a class="btn btn-red fpx-cta" href={commercialWhatsApp} target="_blank" rel="noopener noreferrer">Send us your drawings</a>
         </div>
-        <dl class="fp-facts">
-          <div><dt>Type</dt><dd>Corporate office</dd></div>
-          <div><dt>Completed</dt><dd>December 2026</dd></div>
-          <div class="wide"><dt>Scope</dt><dd>Kitchen &amp; island, coffee stations ×2, printing stations ×3, server unit</dd></div>
-          <div class="wide"><dt>Finishes</dt><dd>Kirkwall carcasses &amp; doors · Eazi Quartz Wrought Iron tops</dd></div>
-        </dl>
-      </div>
 
-      <div class="fpx-grid">
         <figure class="reel">
           <div class="reel-media">
             <video src={xcFilm.src} poster={xcFilm.poster} preload="none" playsinline width="720" height="1280" aria-label={`${xcFilm.title} video`}></video>
@@ -457,20 +442,6 @@ const finishes = [
             </div>
           </figcaption>
         </figure>
-
-        <div class="fpx-photos">
-          {xcPhotos.map((img) => (
-            <a href={X + "full/" + img.file} data-photo={X + "full/" + img.file} data-caption={img.caption} aria-label={`Open photo: ${img.alt}`}>
-              <img src={X + img.file} width="720" height="960" alt={img.alt} loading="lazy" decoding="async" />
-              <span>{img.caption}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="fp-foot">
-        <p>Fitting out an office, kitchen or coffee station?</p>
-        <a class="btn btn-red" href={commercialWhatsApp} target="_blank" rel="noopener noreferrer">Send us your drawings</a>
       </div>
     </div>
   </section>
